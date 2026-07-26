@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubi &amp; Rafael — 15 de noviembre, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Tallo/vid guía que "crece" con el scroll — hilo conductor de toda la invitación -->
+<div class="vid-guia" aria-hidden="true">
+  <svg viewBox="0 0 40 1200" preserveAspectRatio="none">
+    <path id="tallo-fondo" d="M20,0 C35,150 5,300 20,450 C35,600 5,750 20,900 C30,1000 20,1100 20,1200" />
+    <path id="tallo-progreso" d="M20,0 C35,150 5,300 20,450 C35,600 5,750 20,900 C30,1000 20,1100 20,1200" />
+  </svg>
+</div>
+
+<!-- Navegación por puntos (hoja = sección) -->
+<nav class="nav-hojas" aria-label="Navegación de secciones">
+  <a href="#inicio" class="hoja" data-seccion="inicio" aria-label="Inicio"><span></span></a>
+  <a href="#confirmacion" class="hoja" data-seccion="confirmacion" aria-label="Confirmar asistencia"><span></span></a>
+  <a href="#galeria" class="hoja" data-seccion="galeria" aria-label="Compartir fotos"><span></span></a>
+  <a href="#palabras" class="hoja" data-seccion="palabras" aria-label="Palabras de los novios"><span></span></a>
+  <a href="#info" class="hoja" data-seccion="info" aria-label="Mesa de regalos y ubicación"><span></span></a>
+</nav>
+
+<main>
+
+  <!-- ================= SECCIÓN 1: PORTADA ================= -->
+  <section id="inicio" class="panel panel-portada">
+    <div class="contenido-portada">
+      <p class="eyebrow">Nos casamos</p>
+      <h1 class="nombres">Rubi <span class="ampersand">&amp;</span> Rafael</h1>
+      <div class="linea-dorada"></div>
+      <p class="fecha">15 de noviembre de 2026 · Guasave, Sinaloa</p>
+
+      <div class="cuenta-regresiva" id="cuenta-regresiva" aria-live="polite">
+        <div class="unidad"><span class="numero" id="dias">00</span><span class="etiqueta">días</span></div>
+        <div class="unidad"><span class="numero" id="horas">00</span><span class="etiqueta">horas</span></div>
+        <div class="unidad"><span class="numero" id="minutos">00</span><span class="etiqueta">min</span></div>
+        <div class="unidad"><span class="numero" id="segundos">00</span><span class="etiqueta">seg</span></div>
+      </div>
+
+      <a href="#confirmacion" class="boton boton-ghost boton-scroll">Confirmar asistencia ↓</a>
+    </div>
+  </section>
+
+  <!-- ================= SECCIÓN 2: CONFIRMACIÓN ================= -->
+  <section id="confirmacion" class="panel panel-confirmacion">
+    <div class="tarjeta">
+      <p class="eyebrow">Un lugar te espera</p>
+      <h2>Confirma tu asistencia</h2>
+      <p class="descripcion">Nos haría muy felices contar contigo. Por favor confirma antes del <strong>20 de Octubre</strong>.</p>
+
+      <form id="form-rsvp" class="formulario">
+        <div class="campo">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre y apellido">
+        </div>
+
+        <div class="campo">
+          <label>¿Asistirás?</label>
+          <div class="opciones-radio">
+            <label class="radio-pill">
+              <input type="radio" name="asistencia" value="si" required>
+              <span>Sí, ahí estaré</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="asistencia" value="no" required>
+              <span>No podré asistir</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="campo campo-condicional" id="campo-acompanantes">
+          <label for="acompanantes">Número de acompañantes (incluyéndote)</label>
+          <input type="number" id="acompanantes" name="acompanantes" min="1" max="6" value="1">
+        </div>
+
+        <!--Restricciones o plato a elegir del menu -->
+        <!-- <div class="campo campo-condicional" id="campo-restriccion">
+          <label for="restriccion">¿Alguna restricción alimenticia?</label>
+          <input type="text" id="restriccion" name="restriccion" placeholder="Vegetariano, alergias, etc. (opcional)">
+        </div> -->
+
+        <div class="campo">
+          <label for="mensaje">Déjanos un mensaje (opcional)</label>
+          <textarea id="mensaje" name="mensaje" rows="3" placeholder="Un buen deseo para los novios..."></textarea>
+        </div>
+
+        <button type="submit" class="boton boton-solido">Enviar confirmación</button>
+        <p class="nota-envio" id="nota-envio"></p>
+      </form>
+
+      <div class="agradecimiento-rsvp oculto" id="agradecimiento-rsvp">
+        <div class="check">✓</div>
+        <p>¡Gracias, <span id="nombre-confirmado"></span>! Tu respuesta quedó registrada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECCIÓN 3: GALERÍA / FOTOS ================= -->
+  <section id="galeria" class="panel panel-galeria">
+    <div class="contenido-galeria">
+      <p class="eyebrow">El álbum lo hacen ustedes</p>
+      <h2>Comparte tus fotos del evento</h2>
+      <p class="descripcion">Sube las fotos que tomes durante la boda y se guardarán automáticamente en nuestro álbum en la nube para que todos las disfrutemos después.</p>
+
+      <label class="zona-carga" id="zona-carga" for="input-foto">
+        <input type="file" id="input-foto" accept="image/*" multiple hidden>
+        <svg class="icono-camara" viewBox="0 0 64 64" fill="none">
+          <path d="M8 20h10l4-6h20l4 6h10a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="32" cy="36" r="10" stroke="currentColor" stroke-width="2.2"/>
+        </svg>
+        <span class="texto-zona-carga">Toca para elegir fotos o arrástralas aquí</span>
+        <span class="subtexto-zona-carga">JPG o PNG · se suben directo a nuestro álbum en la nube</span>
+      </label>
+
+      <p class="estado-subida" id="estado-subida"></p>
+
+      <div class="mosaico-fotos" id="mosaico-fotos" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= SECCIÓN 4: PALABRAS DE LOS NOVIOS ================= -->
+  <section id="palabras" class="panel panel-palabras">
+    <div class="contenido-palabras">
+      <p class="eyebrow">De Rafael & Rubi.</p>
+      <blockquote class="cita">
+        Gracias por formar parte de nuestra historia. Cada uno de ustedes ha sido raíz, tallo o
+        flor en el camino que nos trajo hasta aquí, y no imaginamos este día sin su presencia.
+        Que se sirvan una copa, bailen sin pena y celebren con nosotros el inicio de esta nueva vida juntos.
+      </blockquote>
+      <p class="firma">Con todo nuestro cariño,<br><span class="nombres-firma">Rubi &amp; Rafael</span></p>
+    </div>
+  </section>
+
+  <!-- ================= SECCIÓN 5: REGALOS Y UBICACIÓN ================= -->
+  <section id="info" class="panel panel-info">
+    <div class="grid-info">
+
+      <div class="tarjeta-info">
+        <p class="eyebrow">Mesa de regalos</p>
+        <h2>Tu presencia es el regalo</h2>
+        <p class="descripcion">Pero si deseas tener un detalle con nosotros, aquí tienes algunas opciones:</p>
+        <div class="opciones-regalo">
+          <div class="opcion-regalo">
+            <h3>Mesa de regalos</h3>
+            <p>Liverpool: "enlace del liverpol de la mesa we"</p>
+            <a href="#" class="enlace-regalo">Ver mesa de regalos →</a>
+          </div>
+          <div class="opcion-regalo">
+            <h3>Sobre / transferencia</h3>
+            <p>Banco mampito · CLABE numerchistoso13</p>
+            <button class="boton boton-copiar" id="boton-copiar-clabe">Copiar CLABE</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tarjeta-info">
+        <p class="eyebrow">Ubicación</p>
+        <h2>Ceremonia y recepción</h2>
+        <div class="detalle-lugar">
+          <h3>Ceremonia — 6:00 pm</h3>
+          <p>Salon de eventos JOHE<br>Acacias 353, Col del Bosque, 81040 Guasave, Sin.</p>
+        </div>
+        <div class="mapa-embebido">
+          <iframe
+            title="Lugar del evento"
+            src="https://maps.app.goo.gl/BQ59rjWCgLsSjB3J6"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <a class="boton boton-ghost" target="_blank" href="https://maps.app.goo.gl/BQ59rjWCgLsSjB3J6">Abrir en Google Maps ↗</a>
+      </div>
+
+    </div>
+
+    <footer class="pie">
+      <div class="linea-dorada linea-dorada--pie"></div>
+      <p>Rubi &amp; Rafael · 15 de noviembre de 2026</p>
+    </footer>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
